@@ -14,8 +14,12 @@ def get_users():
 
 
 def create_user():
-    name = input("Enter name: ")
-    email = input("Enter email: ")
+    name = input("Enter name: ").strip()
+    email = input("Enter email: ").strip()
+
+    if not name or not email:
+        print("Name and email are required.")
+        return
 
     data = {
         "name": name,
@@ -36,9 +40,18 @@ def create_user():
 
 
 def update_user():
-    user_id = input("Enter user ID: ")
-    name = input("Enter new name: ")
-    email = input("Enter new email: ")
+    user_id = input("Enter user ID: ").strip()
+
+    if not user_id.isascii() or not user_id.isdecimal() or int(user_id) <= 0:
+        print("Invalid user ID. Enter a positive number.")
+        return
+
+    name = input("Enter new name: ").strip()
+    email = input("Enter new email: ").strip()
+
+    if not name or not email:
+        print("Name and email are required.")
+        return
 
     data = {
         "name": name,
@@ -59,7 +72,11 @@ def update_user():
 
 
 def delete_user():
-    user_id = input("Enter user ID to delete: ")
+    user_id = input("Enter user ID to delete: ").strip()
+
+    if not user_id.isascii() or not user_id.isdecimal() or int(user_id) <= 0:
+        print("Invalid user ID. Enter a positive number.")
+        return
 
     response = requests.delete(
         f"{BASE_URL}/users/{user_id}",
@@ -81,7 +98,7 @@ def main():
         print("4. Delete user")
         print("5. Exit")
 
-        choice = input("Choose an option: ")
+        choice = input("Choose an option: ").strip()
 
         if choice == "1":
             get_users()
