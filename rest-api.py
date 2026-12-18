@@ -58,5 +58,19 @@ def update_user():
         print("Error:", response.status_code)
 
 
+def delete_user():
+    user_id = input("Enter user ID to delete: ")
+
+    response = requests.delete(
+        f"{BASE_URL}/users/{user_id}",
+        timeout=10
+    )
+
+    if response.status_code == 200:
+        print("User deleted successfully!")
+    else:
+        print("Error:", response.status_code)
+
+
 if __name__ == "__main__":
-    update_user()
+    delete_user()
