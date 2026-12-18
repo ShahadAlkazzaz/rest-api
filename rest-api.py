@@ -1,12 +1,35 @@
 import requests
 
+BASE_URL = "https://jsonplaceholder.typicode.com"
+
 
 def get_users():
-    url = "https://jsonplaceholder.typicode.com/users"
-
-    response = requests.get(url, timeout=10)
+    response = requests.get(f"{BASE_URL}/users", timeout=10)
 
     if response.status_code == 200:
+        for user in response.json():
+            print(user["id"], user["name"], user["email"])
+    else:
+        print("Error:", response.status_code)
+
+
+def create_user():
+    name = input("Enter name: ")
+    email = input("Enter email: ")
+
+    data = {
+        "name": name,
+        "email": email
+    }
+
+    response = requests.post(
+        f"{BASE_URL}/users",
+        json=data,
+        timeout=10
+    )
+
+    if response.status_code == 201:
+        print("User created successfully!")
         print(response.json())
     else:
         print("Error:", response.status_code)
@@ -14,3 +37,4 @@ def get_users():
 
 if __name__ == "__main__":
     get_users()
+    create_user()
