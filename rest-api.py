@@ -100,19 +100,23 @@ def main():
 
         choice = input("Choose an option: ").strip()
 
-        if choice == "1":
-            get_users()
-        elif choice == "2":
-            create_user()
-        elif choice == "3":
-            update_user()
-        elif choice == "4":
-            delete_user()
-        elif choice == "5":
-            print("Goodbye!")
-            break
-        else:
-            print("Invalid option. Try again.")
+        try:
+            if choice == "1":
+                get_users()
+            elif choice == "2":
+                create_user()
+            elif choice == "3":
+                update_user()
+            elif choice == "4":
+                delete_user()
+            elif choice == "5":
+                print("Goodbye!")
+                break
+            else:
+                print("Invalid option. Try again.")
+
+        except requests.exceptions.RequestException as error:
+            print("API connection error:", error)
 
 
 if __name__ == "__main__":
