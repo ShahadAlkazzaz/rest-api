@@ -35,6 +35,28 @@ def create_user():
         print("Error:", response.status_code)
 
 
+def update_user():
+    user_id = input("Enter user ID: ")
+    name = input("Enter new name: ")
+    email = input("Enter new email: ")
+
+    data = {
+        "name": name,
+        "email": email
+    }
+
+    response = requests.put(
+        f"{BASE_URL}/users/{user_id}",
+        json=data,
+        timeout=10
+    )
+
+    if response.status_code == 200:
+        print("User updated successfully!")
+        print(response.json())
+    else:
+        print("Error:", response.status_code)
+
+
 if __name__ == "__main__":
-    get_users()
-    create_user()
+    update_user()
