@@ -72,5 +72,31 @@ def delete_user():
         print("Error:", response.status_code)
 
 
+def main():
+    while True:
+        print("\n--- REST API Menu ---")
+        print("1. Get users")
+        print("2. Create user")
+        print("3. Update user")
+        print("4. Delete user")
+        print("5. Exit")
+
+        choice = input("Choose an option: ")
+
+        if choice == "1":
+            get_users()
+        elif choice == "2":
+            create_user()
+        elif choice == "3":
+            update_user()
+        elif choice == "4":
+            delete_user()
+        elif choice == "5":
+            print("Goodbye!")
+            break
+        else:
+            print("Invalid option. Try again.")
+
+
 if __name__ == "__main__":
-    delete_user()
+    main()
