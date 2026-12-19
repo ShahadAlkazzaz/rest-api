@@ -1,10 +1,12 @@
 import requests
+from urllib.parse import urlsplit
+from demo_api import start_demo
 
 BASE_URL = "https://jsonplaceholder.typicode.com"
-
+ENDPOINT = "users"
 
 def get_users():
-    response = requests.get(f"{BASE_URL}/users", timeout=10)
+    response = requests.get(f"{BASE_URL}/{ENDPOINT}", timeout=10)
 
     if response.status_code == 200:
         for user in response.json():
@@ -27,7 +29,7 @@ def create_user():
     }
 
     response = requests.post(
-        f"{BASE_URL}/users",
+        f"{BASE_URL}/{ENDPOINT}",
         json=data,
         timeout=10
     )
@@ -59,7 +61,7 @@ def update_user():
     }
 
     response = requests.put(
-        f"{BASE_URL}/users/{user_id}",
+        f"{BASE_URL}/{ENDPOINT}/{user_id}",
         json=data,
         timeout=10
     )
@@ -79,7 +81,7 @@ def delete_user():
         return
 
     response = requests.delete(
-        f"{BASE_URL}/users/{user_id}",
+        f"{BASE_URL}/{ENDPOINT}/{user_id}",
         timeout=10
     )
 
@@ -89,6 +91,70 @@ def delete_user():
         print("Error:", response.status_code)
 
 
+def configure_api():
+    global BASE_URL, ENDPOINT
+
+    url = input("Enter API URL or IP: ").strip()
+
+    if not url:
+        print("API URL is required.")
+        return
+
+    if "://" not in url:
+        url = "http://" + url
+
+    parsed = urlsplit(url)
+
+    if parsed.scheme not in ("http", "https") or not parsed.hostname:
+        print("Invalid API URL.")
+        return
+
+    endpoint = input("Enter endpoint: ").strip().strip("/")
+
+    if not endpoint:
+        print("Endpoint is required.")
+        return
+
+    BASE_URL = url.rstrip("/")
+    ENDPOINT = endpoint
+
+    print("API configured successfully!")
+    print(f"{BASE_URL}/{ENDPOINT}")
+    
+def get_flag():
+    server = start_demo()
+
+    try:
+        base_url = f"http://127.0.0.1:{server.server_port}"
+
+        # First request
+        response = requests.get(
+            f"{base_url}/start",
+            timeout=10
+        )
+
+        response.raise_for_status()
+        print("Status code:", response.status_code)
+
+        reference = response.json()["reference"]
+
+        # Second request
+        response = requests.get(
+            f"{base_url}/finish",
+            params={"reference": reference},
+            timeout=10
+        )
+
+        response.raise_for_status()
+        print("Status code:", response.status_code)
+
+        flag = response.json()["flag"]
+        print("Demo flag:", flag)
+
+    finally:
+        server.shutdown()
+        server.server_close()
+        
 def main():
     while True:
         print("\n--- REST API Menu ---")
@@ -97,6 +163,8 @@ def main():
         print("3. Update user")
         print("4. Delete user")
         print("5. Exit")
+        print("6. Configure API")
+        print("7. Get demo flag")
 
         choice = input("Choose an option: ").strip()
 
@@ -112,11 +180,17 @@ def main():
             elif choice == "5":
                 print("Goodbye!")
                 break
+            elif choice == "6":
+                configure_api()
+            elif choice == "7":
+                get_flag()
             else:
                 print("Invalid option. Try again.")
 
         except requests.exceptions.RequestException as error:
             print("API connection error:", error)
+        except (ValueError, KeyError) as error:
+            print("Error:", error)
 
 
 if __name__ == "__main__":

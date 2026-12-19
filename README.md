@@ -3,9 +3,10 @@
 ## Beskrivning
 
 Detta projekt är ett Python-program som kommunicerar
-med ett REST API med hjälp av biblioteket requests.
+med REST API:er med hjälp av biblioteket requests.
 
-Programmet använder JSONPlaceholder som test-API.
+Programmet använder JSONPlaceholder som test-API
+och ett lokalt demo-API för att testa ett flerstegsflöde.
 
 ## Funktioner
 
@@ -13,9 +14,22 @@ Programmet använder JSONPlaceholder som test-API.
 - POST - Skapa en användare.
 - PUT - Uppdatera en användare.
 - DELETE - Ta bort en användare.
+- Konfigurera API-adress och endpoint.
+- Göra flera automatiska requests i rad.
+- Skicka parametrar till ett API.
+- Ta emot och hantera JSON-svar.
+- Hämta en demo-flagga.
 - Interaktiv meny.
 - Validering av användarens inmatning.
-- Felhantering vid anslutningsproblem.
+- Felhantering med try/except.
+
+## Projektstruktur
+
+- rest-api.py - Programmets huvudfil.
+- demo_api.py - Lokalt API för testning av flerstegsflödet.
+- requirements.txt - Projektets beroenden.
+- README.md - Dokumentation.
+- .gitignore - Filer som inte ska laddas upp till GitHub.
 
 ## Krav
 
@@ -43,15 +57,60 @@ python rest-api.py
 3. Update user
 4. Delete user
 5. Exit
+6. Configure API
+7. Get demo flag
+
+## Konfigurera API
+
+Med alternativ 6 kan användaren ange API-adress
+och endpoint.
+
+Exempel:
+
+- API URL: https://jsonplaceholder.typicode.com
+- Endpoint: users
+
+## Flerstegs-API
+
+Med alternativ 7 startar programmet ett lokalt demo-API.
+
+1. Programmet skickar en request till /start.
+2. API:t returnerar en referens i JSON-format.
+3. Programmet skickar referensen som parameter till /finish.
+4. API:t kontrollerar referensen och returnerar en demo-flagga.
+
+Hela processen sker automatiskt.
+
+Exempel på resultat:
+
+```
+Status code: 200
+Status code: 200
+Demo flag: FLAG{API_TEST_SUCCESS}
+```
 
 ## Testning
 
 Programmet har testats i Kali Linux.
-Alla fyra HTTP-metoder har testats.
-Felaktig inmatning och anslutningsfel har också testats.
+
+Följande funktioner har testats med lyckat resultat:
+
+- GET
+- POST
+- PUT
+- DELETE
+- Konfigurering av API
+- Validering av felaktigt användar-ID
+- Flera automatiska requests i rad
+- Hämtning av demo-flaggan
 
 JSONPlaceholder är ett test-API.
 Ändringar sparas därför inte permanent.
+
+Eftersom skolans API inte kunde nås vid testningen
+användes ett lokalt demo-API för flerstegsflödet.
+Flaggan är därför en demo-flagga och inte skolans
+originalflagga.
 
 ## Utvecklare
 
